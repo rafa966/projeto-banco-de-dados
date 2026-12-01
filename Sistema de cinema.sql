@@ -1,5 +1,6 @@
-CREATE DATABASE sistema_de_cinema 
-
+CREATE DATABASE sistema_de_cinema;
+\c sistema_de_cinema
+    
 CREATE TABLE ingresso
 (
     id_filme INT PRIMARY KEY NOT NULL, 
@@ -7,8 +8,8 @@ CREATE TABLE ingresso
     sinopse TEXT,
     genero VARCHAR(50),
     duracao INT, 
-    classificacao indicativa VARCHAR(10),
-    data_lancamento DATE 
+    classificacao_indicativa VARCHAR(10),
+    data_lancamento DATE,
 );
 
 CREATE TABLE salas 
@@ -20,20 +21,10 @@ CREATE TABLE salas
     condicao VARCHAR(20)
 );
 
-CREATE TABLE ingresso
-(
-    id_ingresso INT PRIMARY KEY NOT NULL,
-    id_sessao INT FOREIGN KEY,
-    numero_assento VARCHAR(10),
-    tipo_ingresso VARCHAR(30),
-    valor DECIMAL(10,2),
-    condicao VARCHAR(20)
-);
-
 CREATE TABLE venda 
 (
-    id_venda INT PRIMARY KEY NOT NULL,
-    data_venda DATETIME,
+    id_venda INT PRIMARY KEY NOT NULL,    
+    data_venda TIMESTAMP,
     valor_total DECIMAL(10,2),
     forma_pagamento VARCHAR(30),
     condicao VARCHAR(20)
