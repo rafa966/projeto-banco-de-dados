@@ -59,3 +59,6 @@ ALTER COLUMN idioma TYPE VARCHAR(50);
 -- 3. Renomear a coluna exibicao
 ALTER TABLE sessao
 RENAME COLUMN exibicao TO tipo_exibicao;
+
+-- Renomear a tabela 'ingresso' para 'filme'
+ALTER TABLE ingresso RENAME TO filme;
