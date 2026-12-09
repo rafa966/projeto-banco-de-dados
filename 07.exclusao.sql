@@ -1,21 +1,10 @@
+-- #region LIMPEZA DO BANCO DE DADOS
+DROP TABLE IF EXISTS venda_item;
+DROP TABLE IF EXISTS sessao;
+DROP TABLE IF EXISTS venda;
+DROP TABLE IF EXISTS salas;
+DROP TABLE IF EXISTS filme;
 
-    -- #region LIMPEZA DO BANCO DE DADOS
-        DROP TABLE IF EXISTS sessao_jogo;
-        DROP TABLE IF EXISTS biblioteca;
-
-        DROP TABLE IF EXISTS pagamento;
-        DROP TABLE IF EXISTS item_compra;
-        DROP TABLE IF EXISTS compra;
-
-        DROP TABLE IF EXISTS jogo_genero;
-        DROP TABLE IF EXISTS genero;
-        DROP TABLE IF EXISTS jogo;
-
-        DROP TABLE IF EXISTS usuario;
-        DROP TABLE IF EXISTS desenvolvedor;
-
-        \c postgres
-        DROP DATABASE IF EXISTS projeto_final_bd01;
-    -- #endregion
-
-    -- #=========================================================#
+\c postgres
+DROP DATABASE IF EXISTS sistema_de_cinema;
+-- #endregion
