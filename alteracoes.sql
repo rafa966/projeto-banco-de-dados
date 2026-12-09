@@ -1,64 +1,24 @@
--- 1. Adicionar coluna de valor
-ALTER TABLE ingresso
-ADD COLUMN valor DECIMAL(10,2);
+-- filme
+ALTER TABLE filme ADD COLUMN pais_origem VARCHAR(50);
+ALTER TABLE filme ALTER COLUMN titulo TYPE VARCHAR(200);
+ALTER TABLE filme ADD CONSTRAINT chk_duracao CHECK (duracao_minutos > 0);
 
--- 2. Aumentar o tamanho do campo genero
-ALTER TABLE ingresso
-ALTER COLUMN genero TYPE VARCHAR(80);
+-- salas
+ALTER TABLE salas ADD COLUMN possui_ar_condicionado BOOLEAN DEFAULT TRUE;
+ALTER TABLE salas ALTER COLUMN nome TYPE VARCHAR(80);
+ALTER TABLE salas ADD CONSTRAINT chk_status_sala CHECK (status_sala IN ('ativa', 'inativa', 'manutencao'));
 
--- 3. Renomear a coluna duracao
-ALTER TABLE ingresso
-RENAME COLUMN duracao TO duracao_minutos;
+-- sessao
+ALTER TABLE sessao ADD COLUMN observacao VARCHAR(100);
+ALTER TABLE sessao ALTER COLUMN tipo_exibicao TYPE VARCHAR(30);
+ALTER TABLE sessao ADD CONSTRAINT chk_preco CHECK (preco >= 0);
 
--- 1. Adicionar coluna de localização
-ALTER TABLE salas
-ADD COLUMN localizacao VARCHAR(100);
+-- venda
+ALTER TABLE venda ADD COLUMN nome_cliente VARCHAR(100);
+ALTER TABLE venda ALTER COLUMN status_venda TYPE VARCHAR(30);
+ALTER TABLE venda ADD CONSTRAINT chk_desconto CHECK (desconto >= 0);
 
--- 2. Adicionar restrição para impedir capacidade menor ou igual a zero
-ALTER TABLE salas
-ADD CONSTRAINT chk_capacidade
-CHECK (capacidade > 0);
-
--- 3. Renomear a coluna condicao
-ALTER TABLE salas
-RENAME COLUMN condicao TO status_sala;
-
--- 1. Adicionar coluna de desconto
-ALTER TABLE venda
-ADD COLUMN desconto DECIMAL(10,2);
-
--- 2. Aumentar o tamanho do campo forma_pagamento
-ALTER TABLE venda
-ALTER COLUMN forma_pagamento TYPE VARCHAR(50);
-
--- 3. Renomear a coluna condicao
-ALTER TABLE venda
-RENAME COLUMN condicao TO status_venda;
-
--- 1. Adicionar coluna de desconto
-ALTER TABLE venda_item
-ADD COLUMN desconto DECIMAL(10,2);
-
--- 2. Adicionar restrição para validar a quantidade de ingressos
-ALTER TABLE venda_item
-ADD CONSTRAINT chk_quantidade
-CHECK (quantidade > 0);
-
--- 3. Renomear a coluna subtotal
-ALTER TABLE venda_item
-RENAME COLUMN subtotal TO valor_subtotal;
-
--- 1. Adicionar coluna de preço da sessão
-ALTER TABLE sessao
-ADD COLUMN preco DECIMAL(10,2);
-
--- 2. Aumentar o tamanho do campo idioma
-ALTER TABLE sessao
-ALTER COLUMN idioma TYPE VARCHAR(50);
-
--- 3. Renomear a coluna exibicao
-ALTER TABLE sessao
-RENAME COLUMN exibicao TO tipo_exibicao;
-
--- Renomear a tabela 'ingresso' para 'filme'
-ALTER TABLE ingresso RENAME TO filme;
+-- venda_item
+ALTER TABLE venda_item ADD COLUMN codigo_promocional VARCHAR(30);
+ALTER TABLE venda_item ALTER COLUMN descricao TYPE VARCHAR(150);
+ALTER TABLE venda_item ADD CONSTRAINT chk_valor_unitario CHECK (valor_unitario >= 0);
