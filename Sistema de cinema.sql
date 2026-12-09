@@ -2,7 +2,8 @@
 -- Modelo com 5 tabelas: filme, salas, sessao, venda e venda_item.
 
 CREATE DATABASE sistema_de_cinema;
-
+\c sistema_de_cinema
+    
 CREATE TABLE filme (
     id_filme INT PRIMARY KEY,
     titulo VARCHAR(150),
