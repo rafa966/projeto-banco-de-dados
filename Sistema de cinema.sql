@@ -1,8 +1,5 @@
 -- sistema_de_cinema (PostgreSQL / psql)
 -- Modelo com 5 tabelas: filme, salas, sessao, venda e venda_item.
--- Inclui as alteracoes ja feitas nas tabelas originais.
--- A venda_item guarda tanto os ingressos (ligados a uma sessao)
--- quanto os itens de bomboniere (sem sessao, identificados pela descricao).
 
 CREATE DATABASE sistema_de_cinema;
 \c sistema_de_cinema
